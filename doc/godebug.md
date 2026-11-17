@@ -194,6 +194,10 @@ Any other value causes a panic at startup, as does `tlsauth=pq` when ML-DSA
 is not available: in Go 1.26, and with the v1.0.0 FIPS 140-3 module.
 These settings were backported to Go 1.26.12 and Go 1.27.5.
 
+Go 1.28 stopped sending the TLS `signature_algorithms_cert` extension, which
+some middleboxes reject when it lists ML-DSA. The `tlssigalgscert=1` setting
+restores it, without ML-DSA.
+
 ### Go 1.27
 
 Go 1.27 removed the `gotypesalias` setting, as noted in the [Go 1.22](#go-122) section.

@@ -127,8 +127,8 @@ func (c *Conn) makeClientHello() (*clientHelloMsg, map[CurveID]*keySharePrivateK
 	}
 
 	if maxVersion >= VersionTLS12 {
-		hello.supportedSignatureAlgorithms = supportedSignatureAlgorithms(minVersion, maxVersion)
-		hello.supportedSignatureAlgorithmsCert = supportedSignatureAlgorithmsCert(minVersion, maxVersion)
+		hello.supportedSignatureAlgorithms, hello.supportedSignatureAlgorithmsCert =
+			advertisedSignatureAlgorithms(minVersion, maxVersion)
 	}
 
 	var keyShareKeys map[CurveID]*keySharePrivateKeys
