@@ -201,6 +201,7 @@ func TestPolicyKEXCertificateCurve(t *testing.T) {
 
 func TestPolicyClientHelloSignatureAlgorithms(t *testing.T) {
 	setPolicy(t, "all", "no256ecc")
+	t.Setenv("GODEBUG", "tlssigalgscert=1")
 	for _, maxVersion := range []uint16{VersionTLS12, VersionTLS13} {
 		c := Client(nil, &Config{ServerName: "example.com", MinVersion: VersionTLS12, MaxVersion: maxVersion})
 		hello, _, _, err := c.makeClientHello()

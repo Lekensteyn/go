@@ -2386,7 +2386,7 @@ func TestAdvertisedSignatureAlgorithms(t *testing.T) {
 	// ClientHello, and certificateRequest returns the signature_algorithms of
 	// a TLS 1.3 CertificateRequest, as seen by the client.
 	clientHello := func(t *testing.T) (sigAlgs, sigAlgsCert []SignatureScheme) {
-		config := testConfigClient()
+		config := testConfigClient.Clone()
 		config.MinVersion = VersionTLS13
 		hello, _, _, err := Client(nil, config).makeClientHello()
 		if err != nil {
@@ -2395,10 +2395,10 @@ func TestAdvertisedSignatureAlgorithms(t *testing.T) {
 		return hello.supportedSignatureAlgorithms, hello.supportedSignatureAlgorithmsCert
 	}
 	certificateRequest := func(t *testing.T) (sigAlgs []SignatureScheme) {
-		serverConfig := testConfigServer()
+		serverConfig := testConfigServer.Clone()
 		serverConfig.MinVersion = VersionTLS13
 		serverConfig.ClientAuth = RequestClientCert
-		clientConfig := testConfigClient()
+		clientConfig := testConfigClient.Clone()
 		clientConfig.GetClientCertificate = func(cri *CertificateRequestInfo) (*Certificate, error) {
 			sigAlgs = cri.SignatureSchemes
 			return new(Certificate), nil
