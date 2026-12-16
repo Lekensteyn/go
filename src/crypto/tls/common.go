@@ -1795,7 +1795,7 @@ var testingOnlySupportedSignatureAlgorithms []SignatureScheme
 // supportedSignatureAlgorithms returns the supported signature algorithms for
 // the given range of TLS versions, to advertise in ClientHello and
 // CertificateRequest messages. An algorithm is included if it is enabled at any
-// version in the range and allowed by tlsauth at the highest version offered.
+// version in the range.
 func supportedSignatureAlgorithms(minVers, maxVers uint16) []SignatureScheme {
 	sigAlgs := defaultSupportedSignatureAlgorithms()
 	if testingOnlySupportedSignatureAlgorithms != nil {
@@ -1870,9 +1870,6 @@ func isDisabledSignatureAlgorithm(version uint16, s SignatureScheme, isCert bool
 func supportedSignatureAlgorithmsCert(minVers, maxVers uint16) []SignatureScheme {
 	sigAlgs := defaultSupportedSignatureAlgorithms()
 	return slices.DeleteFunc(sigAlgs, func(s SignatureScheme) bool {
-		if !authPolicyAllowsSignatureAlgorithm(maxVers, s) {
-			return true
-		}
 		for v := minVers; v <= maxVers; v++ {
 			if !isDisabledSignatureAlgorithm(v, s, true) {
 				return false
